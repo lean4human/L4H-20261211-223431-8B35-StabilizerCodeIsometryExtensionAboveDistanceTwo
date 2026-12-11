@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent one yields the prime field case. Length one remains in scope with the same distance antecedents. Exponent zero and length zero lie outside the stated domain.",
+      "clause": "field-and-length",
+      "conclusion": "The same extension assertion must hold at every admitted field order and length, including orders that are prime and orders that are proper prime powers.",
+      "definitions": "The size condition uses the cardinality of the label field. The exponent specifies its degree over the prime field and the label space uses two field entries per coordinate.",
+      "dependencies": "Finite-field structure and cardinality suffice for the domain. Decidable equality supports counting nonzero labels.",
+      "hypotheses": "The hypotheses are primality, positive exponent, characteristic equal to the prime, field cardinality equal to the prime power, and positive length.",
+      "nonvacuity": "Finite fields of all positive prime-power orders exist. The standard binary five-qubit code of distance three gives a concrete length where the code hypotheses can occur.",
+      "quantifiers": "The outer universal binders range over every prime characteristic, positive exponent, finite field of the prescribed size, and positive coordinate length.",
+      "scope_and_credit": "The prime-power alphabet is from Mahmoud’s Section Two dot One and the fixed-length quantification in Definition Two dot Three is used for each positive length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero label contributes zero to the weight and pairs to zero with every label. The subtraction also implements the alternating form in characteristic two.",
+      "clause": "trace-pairing-and-weight",
+      "conclusion": "Zero of the Lean pairing is equivalent to zero of the prime-field-valued pairing. The cardinality of the support is the printed Hamming weight.",
+      "definitions": "The pairing uses the coordinate determinant with the printed sign, then the absolute field trace via the sum of Frobenius powers. The sum is embedded in the label field for the zero test.",
+      "dependencies": "The usual absolute trace formula for finite fields identifies the finite sum with the embedded relative trace to the prime field.",
+      "hypotheses": "The cardinality and characteristic hypotheses supply the extension degree and the Frobenius powers used in the trace. No condition on the label input is imposed.",
+      "nonvacuity": "The pairing and weight are defined on the whole ambient space. An ambient vector with one nonzero label has weight one for each positive length.",
+      "quantifiers": "The pairing takes any two ambient labels and sums over every coordinate. The weight is defined for every ambient label and counts its nonzero coordinates.",
+      "scope_and_credit": "The alphabet, trace-symplectic pairing, and Hamming weight are from Mahmoud’s Section Two dot One. The embedding is a choice of representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subgroup is self-orthogonal and its dual is the whole space. Self-dual codes remain eligible and their distance is tested separately.",
+      "clause": "additive-codes-and-dual",
+      "conclusion": "The quantifiers admit the full class of trace-symplectically self-orthogonal additive code pairs before applying the two separate distance conditions.",
+      "definitions": "The additive subgroups are precisely the prime-field linear subspaces. The dual is defined by the vanishing pairing and self-duality means equivalence of membership for every ambient label.",
+      "dependencies": "Closure under prime-field scalars follows by repeated addition in prime characteristic. Alternation makes the two possible argument orientations equivalent for the zero test.",
+      "hypotheses": "The assumptions require self-orthogonality of each code in the same ambient space, as stated in the manuscript and in Definition Two dot Three.",
+      "nonvacuity": "A subgroup always contains zero, which passes the orthogonality predicate. Self-orthogonal subgroups exist, with the distance antecedents applied later.",
+      "quantifiers": "For every pair of additive subgroups, the dual tests orthogonality against every element of the subgroup. Self-orthogonality tests every element for dual membership.",
+      "scope_and_credit": "Mahmoud’s Section Two dot One supplies the stabilizer correspondence and trace-symplectic dual. The subgroup representation preserves his additivity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the subgroup equals its dual, the self-dual branch tests nonzero stabilizer labels, so the empty outside-subgroup difference cannot satisfy this case by itself.",
+      "clause": "distance-on-both-codes",
+      "conclusion": "The resulting extension guarantee is restricted to pairs satisfying both distance predicates. On a proper subgroup of the dual the exclusion of zero is automatic.",
+      "definitions": "For a proper subgroup of the dual, the tested labels belong to the dual outside the subgroup. For a self-dual code, they are all nonzero dual labels under the stabilizer-state convention.",
+      "dependencies": "The distance test uses dual membership and Hamming weight. The one-dimensional codespace convention is the one from the stabilizer correspondence cited by Mahmoud.",
+      "hypotheses": "The strict lower threshold is above two, and the Lean antecedent applies it to both codes alongside the two trace-symplectic self-orthogonality assumptions.",
+      "nonvacuity": "The standard binary five-qubit code encodes one qubit at distance three. Choosing its additive code on both sides and using the identity gives an instance with both distance antecedents true.",
+      "quantifiers": "The hypothesis is imposed on each of the source and target codes. The distance predicate tests every relevant nonzero ambient label separately for each code.",
+      "scope_and_credit": "Mahmoud explicitly asks about the distance threshold in Section Six dot Two, item Three. The manuscript makes the standard self-dual convention explicit and leaves purity as the broader separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word is included in the weight identity. The identity bijection on one eligible code is allowed by the same universal quantifier.",
+      "clause": "weight-preserving-additive-bijection",
+      "conclusion": "The conclusion concerns an extension of the particular map quantified here, and the hypothesis gives equality for each word and its image.",
+      "definitions": "An additive equivalence is exactly a bijection preserving addition. Its domain and codomain are the subtype elements of the two codes and the weight reads their ambient labels.",
+      "dependencies": "This clause uses the earlier ambient support count and the additive structures of the subgroups. Equality of pointwise weights gives Hamming distance preservation by additivity.",
+      "hypotheses": "The weight of the image must equal the weight of its input for each source label. Additivity is linearity over the prime field.",
+      "nonvacuity": "Taking source and target to be the same eligible code and taking its identity always satisfies the weight-preserving bijection hypothesis.",
+      "quantifiers": "After fixing an eligible pair, the proposition quantifies over every additive bijection and requires the weight equality for every element of the source code.",
+      "scope_and_credit": "Definition Two dot Three gives the weight-preserving additive bijection quantifiers used by the explicit distance question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Determinant one gives invertibility in all allowed characteristics, and the inverse coordinate permutation is defined on each finite coordinate type.",
+      "clause": "monomial-extension",
+      "conclusion": "At output coordinate i the action uses input coordinate given by the inverse permutation. This ambient map agrees with the specified bijection on its full domain.",
+      "definitions": "For a two-dimensional alternating form over the label field, the symplectic matrices are exactly the matrices of determinant one. The displayed products give the two output entries.",
+      "dependencies": "The coordinate determinant criterion follows from how two-by-two matrices act on the alternating form. The statement uses finite matrices and permutations from Mathlib.",
+      "hypotheses": "The same witnesses work across the whole source code. The coordinate transformation family is chosen after the additive bijection has been fixed.",
+      "nonvacuity": "For the identity on an eligible code, the identity permutation and identity matrices are witnesses. The universal requirement extends to every eligible map.",
+      "quantifiers": "There exists one coordinate permutation and one fixed family of matrices for the given map. They must realize its values for every source word and every coordinate.",
+      "scope_and_credit": "The witnesses follow Mahmoud’s Definition Two dot One. The corresponding operation on stabilizers uses local Clifford transformations and a permutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9789882ac37da5d9e9c3fc04e039d9b876188569bcb7cd508e845da06dfaf30",
+  "repository": "lean4human/L4H-20261211-223431-8B35-StabilizerCodeIsometryExtensionAboveDistanceTwo",
+  "reviewer_operation": "site-review-M6J7cVzTuO2Dyiz7701QFdJf44UP9mI_Mrf3s_APvGk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The explicit distance question in Mahmoud’s first arXiv version is stated on page twelve in Section Six dot Two, item Three. Sections Two dot One and Two dot Two supply the alphabet, orthogonality, Hamming weight, universal quantifiers for the additive bijection, and the precise monomial extension. Both language versions and the frozen Lean target carry both distance assumptions and require one extension of the specified bijection on every word. The self-dual case follows the standard stabilizer-state convention and is spelled out. The target states the affirmative proposition so its proof or negation answers this question. The wider purity search, unrestricted minimum-length question, and physical codespace equivalence for particular pairs are distinct source questions.",
+  "source_digest": "2edefa1cbbee8e98910d59ad73d51445f7bf633675aa3a61efc2445301e16aa4",
+  "target_id": "proposition"
+}

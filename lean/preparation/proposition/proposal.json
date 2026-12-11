@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime power $q$ and every positive length $n$",
+      "id": "field-and-length",
+      "lean_fragment": "  ∀ (p e : ℕ), p.Prime → 0 < e →\n  ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K] [CharP K p],\n    Fintype.card K = p ^ e →\n    ∀ (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\langle u,v\\rangle=\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}\\!\\left(\\sum_{i=1}^{n}(a_i b_i'-a_i'b_i)\\right),\n\\qquad\n\\operatorname{wt}(u)=\\#\\{i:u_i\\ne 0\\}.\n$$",
+      "id": "trace-pairing-and-weight",
+      "lean_fragment": "      let weight : (Fin n → K × K) → ℕ := fun v =>\n        (Finset.univ.filter (fun i => v i ≠ 0)).card\n      let pairing : (Fin n → K × K) → (Fin n → K × K) → K := fun u v =>\n        let s := Finset.sum (Finset.univ : Finset (Fin n)) fun i =>\n          (u i).1 * (v i).2 - (v i).1 * (u i).2\n        Finset.sum (Finset.univ : Finset (Fin e)) fun j => s ^ (p ^ (j : ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace-symplectic dual $C^\\perp$ consists of the labels orthogonal to every element of $C$. Self-orthogonality means $C\\subseteq C^\\perp$.",
+      "id": "additive-codes-and-dual",
+      "lean_fragment": "      let inDual : AddSubgroup (Fin n → K × K) → (Fin n → K × K) → Prop :=\n        fun C v => ∀ u : C, pairing v u.val = 0\n      let selfOrthogonal : AddSubgroup (Fin n → K × K) → Prop :=\n        fun C => ∀ u : C, inDual C u.val\n      let selfDual : AddSubgroup (Fin n → K × K) → Prop :=\n        fun C => ∀ v : Fin n → K × K, v ∈ C ↔ inDual C v\n      let distanceAboveTwo : AddSubgroup (Fin n → K × K) → Prop :=\n        fun C => ∀ v : Fin n → K × K,\n          inDual C v → v ≠ 0 → (v ∉ C ∨ selfDual C) → 2 < weight v\n      ∀ (C D : AddSubgroup (Fin n → K × K)),\n        selfOrthogonal C → selfOrthogonal D →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace-symplectic dual $C^\\perp$ consists of the labels orthogonal to every element of $C$. Self-orthogonality means $C\\subseteq C^\\perp$. For $C\\subsetneq C^\\perp$, distance greater than two means that every label in $C^\\perp\\setminus C$ has weight greater than two. For a self-dual code, use the stabilizer-state convention that every nonzero label in $C^\\perp$ must have weight greater than two. Apply the same definitions to $D$.",
+      "id": "distance-on-both-codes",
+      "lean_fragment": "      let selfDual : AddSubgroup (Fin n → K × K) → Prop :=\n        fun C => ∀ v : Fin n → K × K, v ∈ C ↔ inDual C v\n      let distanceAboveTwo : AddSubgroup (Fin n → K × K) → Prop :=\n        fun C => ∀ v : Fin n → K × K,\n          inDual C v → v ≠ 0 → (v ∉ C ∨ selfDual C) → 2 < weight v\n      ∀ (C D : AddSubgroup (Fin n → K × K)),\n        selfOrthogonal C → selfOrthogonal D →\n        distanceAboveTwo C → distanceAboveTwo D →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every additive bijection $f\\colon C\\to D$ with $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for every $u\\in C$ extend to a monomial transformation of the ambient space?",
+      "id": "weight-preserving-additive-bijection",
+      "lean_fragment": "        ∀ f : C ≃+ D,\n          (∀ u : C, weight (f u).val = weight u.val) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, must there exist a permutation $\\pi$ of the $n$ coordinates and matrices $\\tau_i\\in\\operatorname{Sp}(2,q)=\\operatorname{SL}(2,\\mathbb{F}_q)$, one for each coordinate, such that\n$$\n(f(u))_i=\\tau_i u_{\\pi^{-1}(i)}\n\\qquad\\text{for every }u\\in C\\text{ and every }i?\n$$",
+      "id": "monomial-extension",
+      "lean_fragment": "          ∃ (π : Equiv.Perm (Fin n)) (τ : Fin n → Matrix (Fin 2) (Fin 2) K),\n            (∀ i, (τ i).det = 1) ∧\n            ∀ (u : C) (i : Fin n),\n              let v := u.val (π.symm i)\n              (f u).val i =\n                (τ i 0 0 * v.1 + τ i 0 1 * v.2,\n                 τ i 1 0 * v.1 + τ i 1 1 * v.2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8aa4644753929454cbdfbd7de2da9f187a409365",
+  "reading": {
+    "en": {
+      "contribution": "The statement asks for a single ambient monomial map that realizes each given weight-preserving additive bijection when both codes have distance greater than two. It states the distance rule for stabilizer states explicitly.",
+      "credit": "Ali Assem Mahmoud posed the distance question. He cites Eric M. Rains for the related automorphism result for linear stabilizer codes. The distance convention follows the stabilizer correspondence of Ketkar, Klappenecker, Kumar, and Sarvepalli.",
+      "motivation": "Known failures of extension involve low-distance codes. The question asks whether requiring both codes to have distance greater than two guarantees extension of every weight-preserving additive isometry.",
+      "statement": "For every prime power $q$ and every positive length $n$, let $C,D\\subseteq(\\mathbb{F}_q^2)^n$ be trace-symplectically self-orthogonal additive codes. Suppose that both stabilizer codes have distance greater than two. Does every additive bijection $f\\colon C\\to D$ with $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for every $u\\in C$ extend to a monomial transformation of the ambient space?\n\nMore precisely, must there exist a permutation $\\pi$ of the $n$ coordinates and matrices $\\tau_i\\in\\operatorname{Sp}(2,q)=\\operatorname{SL}(2,\\mathbb{F}_q)$, one for each coordinate, such that\n$$\n(f(u))_i=\\tau_i u_{\\pi^{-1}(i)}\n\\qquad\\text{for every }u\\in C\\text{ and every }i?\n$$",
+      "title": "Do weight-preserving isometries of stabilizer codes of distance greater than two extend?"
+    },
+    "zh": {
+      "contribution": "题目将码距门槛施加于源和目标两个稳定子码，要求用同一个环境空间单项变换实现给定的保重量加性双射，并明确规定了稳定子态的码距。",
+      "credit": "码距子问由 Ali Assem Mahmoud 提出。他引用 Eric M. Rains 关于线性稳定子码自同构的结果作为类比。稳定子态的码距采用 Ketkar、Klappenecker、Kumar 和 Sarvepalli 的标准稳定子码约定。",
+      "motivation": "这个问题考察提高码距门槛能否排除已知的扩张障碍。论文给出的反例包括稳定子标签重量较大但码距仍为一的码。",
+      "statement": "对每个素数幂 $q$ 和每个正整数码长 $n$，设 $C,D\\subseteq(\\mathbb{F}_q^2)^n$ 为关于迹辛配对自正交的加性码，并且两个稳定子码的码距都大于二。若加性双射 $f\\colon C\\to D$ 对每个 $u\\in C$ 均满足 $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$，这样的 $f$ 是否总能扩张为环境空间的单项变换？\n\n具体而言，是否必存在一个坐标置换 $\\pi$，并对每个坐标选取矩阵 $\\tau_i\\in\\operatorname{Sp}(2,q)=\\operatorname{SL}(2,\\mathbb{F}_q)$，使\n$$\n(f(u))_i=\\tau_i u_{\\pi^{-1}(i)}\n\\qquad\\text{对每个 }u\\in C\\text{ 和每个 }i\\text{ 都成立}?\n$$",
+      "title": "码距大于二的稳定子码之间的保重量等距映射能否扩张？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223431-8B35-StabilizerCodeIsometryExtensionAboveDistanceTwo",
+  "review_scope": {
+    "boundary_cases": "Zero length is outside the stated domain. Zero labels are ignored by the distance test. Self-dual codes use nonzero dual labels, and the determinant condition applies in characteristic two as well.",
+    "correspondence": {
+      "conclusion": "One coordinate permutation and one determinant-one linear map at each coordinate realize the given isometry simultaneously on all words in the source code.",
+      "correspondence": "The Frobenius sum computes the embedded absolute trace, dual membership checks pairing with all codewords, and determinant-one matrices implement the coordinate maps in the order specified by the inverse permutation.",
+      "definitions": "Sections Two dot One and Two dot Two specify the additive label code, trace-symplectic pairing, Hamming weight, and monomial transformation. The manuscript gives the standard distance convention for the self-dual case.",
+      "hypotheses": "Both codes have the same positive length and prime-power alphabet. Each is additive, trace-symplectically self-orthogonal, and of distance greater than two. The given map is an additive bijection preserving Hamming weight on every word.",
+      "reviewer": "site-review-M6J7cVzTuO2Dyiz7701QFdJf44UP9mI_Mrf3s_APvGk",
+      "scope": "The submission covers Mahmoud’s explicit distance-threshold question. Section Six dot Two also raises the broader search for a purity or nondegeneracy hypothesis. The manuscript fixes the concrete threshold and coordinate group from the paper.",
+      "source_statement": "Mahmoud’s first arXiv version asks explicitly on page twelve in Section Six dot Two, item Three, whether weight-preserving isometries between stabilizer codes of distance greater than two extend."
+    },
+    "dependencies": "The definitions use finite-field trace, the Hamming support count, additive equivalences, finite permutations, and the two-dimensional determinant characterization of the symplectic group. The Lean file imports Mathlib.",
+    "domains": "All prime-power field sizes, positive lengths, and additive subgroups of the corresponding ordered pairs of field entries are in scope. The formulation applies both to proper subgroups of their duals and to self-dual stabilizer states.",
+    "nonvacuity": "The binary five-qubit stabilizer code with one encoded qubit and distance three gives eligible codes on both sides, with the identity an admissible weight-preserving additive map.",
+    "preparer": "site-publication-8aa4644753929454cbdfbd7de2da9f187a409365",
+    "reviewer": "site-review-M6J7cVzTuO2Dyiz7701QFdJf44UP9mI_Mrf3s_APvGk",
+    "source_sha256": "2edefa1cbbee8e98910d59ad73d51445f7bf633675aa3a61efc2445301e16aa4",
+    "target_digest": "4384f1d97f265c532a5ca74f34ddf86e6a1bde3e5131c8712519f513b8bc9a65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Assem Mahmoud"
+    ],
+    "locator": "Page twelve, section six dot two, item three, the explicit question on distance greater than two.",
+    "path": "README.md",
+    "prior_credit": "Ali Assem Mahmoud posed the distance question. He cites Eric M. Rains for a related automorphism theorem for linear stabilizer codes. The distance convention for stabilizer states follows the standard stabilizer correspondence cited by Mahmoud.",
+    "revision": "8aa4644753929454cbdfbd7de2da9f187a409365",
+    "sha256": "2edefa1cbbee8e98910d59ad73d51445f7bf633675aa3a61efc2445301e16aa4"
+  },
+  "source_digest": "2edefa1cbbee8e98910d59ad73d51445f7bf633675aa3a61efc2445301e16aa4",
+  "sources": {
+    "README.md": {
+      "sha256": "2edefa1cbbee8e98910d59ad73d51445f7bf633675aa3a61efc2445301e16aa4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p e : ℕ), p.Prime → 0 < e →\n  ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K] [CharP K p],\n    Fintype.card K = p ^ e →\n    ∀ (n : ℕ), 0 < n →\n      let weight : (Fin n → K × K) → ℕ := fun v =>\n        (Finset.univ.filter (fun i => v i ≠ 0)).card\n      let pairing : (Fin n → K × K) → (Fin n → K × K) → K := fun u v =>\n        let s := Finset.sum (Finset.univ : Finset (Fin n)) fun i =>\n          (u i).1 * (v i).2 - (v i).1 * (u i).2\n        Finset.sum (Finset.univ : Finset (Fin e)) fun j => s ^ (p ^ (j : ℕ))\n      let inDual : AddSubgroup (Fin n → K × K) → (Fin n → K × K) → Prop :=\n        fun C v => ∀ u : C, pairing v u.val = 0\n      let selfOrthogonal : AddSubgroup (Fin n → K × K) → Prop :=\n        fun C => ∀ u : C, inDual C u.val\n      let selfDual : AddSubgroup (Fin n → K × K) → Prop :=\n        fun C => ∀ v : Fin n → K × K, v ∈ C ↔ inDual C v\n      let distanceAboveTwo : AddSubgroup (Fin n → K × K) → Prop :=\n        fun C => ∀ v : Fin n → K × K,\n          inDual C v → v ≠ 0 → (v ∉ C ∨ selfDual C) → 2 < weight v\n      ∀ (C D : AddSubgroup (Fin n → K × K)),\n        selfOrthogonal C → selfOrthogonal D →\n        distanceAboveTwo C → distanceAboveTwo D →\n        ∀ f : C ≃+ D,\n          (∀ u : C, weight (f u).val = weight u.val) →\n          ∃ (π : Equiv.Perm (Fin n)) (τ : Fin n → Matrix (Fin 2) (Fin 2) K),\n            (∀ i, (τ i).det = 1) ∧\n            ∀ (u : C) (i : Fin n),\n              let v := u.val (π.symm i)\n              (f u).val i =\n                (τ i 0 0 * v.1 + τ i 0 1 * v.2,\n                 τ i 1 0 * v.1 + τ i 1 1 * v.2)\n",
+    "state": "preparing",
+    "target_digest": "4384f1d97f265c532a5ca74f34ddf86e6a1bde3e5131c8712519f513b8bc9a65"
+  },
+  "target_id": "proposition"
+}
