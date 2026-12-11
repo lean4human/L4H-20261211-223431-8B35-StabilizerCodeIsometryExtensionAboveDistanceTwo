@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223431-8B35-StabilizerCodeIsometryExtensionAboveDistanceTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime power $q$ and every positive length $n$, let $C,D\\subseteq(\\mathbb{F}_q^2)^n$ be trace-symplectically self-orthogonal additive codes. Suppose that both stabilizer codes have distance greater than two. Does every additive bijection $f\\colon C\\to D$ with $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for every $u\\in C$ extend to a monomial transformation of the ambient space?\n\nMore precisely, must there exist a permutation $\\pi$ of the $n$ coordinates and matrices $\\tau_i\\in\\operatorname{Sp}(2,q)=\\operatorname{SL}(2,\\mathbb{F}_q)$, one for each coordinate, such that\n$$\n(f(u))_i=\\tau_i u_{\\pi^{-1}(i)}\n\\qquad\\text{for every }u\\in C\\text{ and every }i?\n$$",
+          "title": "Do weight-preserving isometries of stabilizer codes of distance greater than two extend?",
+          "value": "Determines whether imposing a distance greater than two on both codes ensures that every weight-preserving additive isometry is realized by a coordinate permutation and local symplectic maps."
+        },
+        "zh": {
+          "statement": "对每个素数幂 $q$ 和每个正整数码长 $n$，设 $C,D\\subseteq(\\mathbb{F}_q^2)^n$ 为关于迹辛配对自正交的加性码，并且两个稳定子码的码距都大于二。若加性双射 $f\\colon C\\to D$ 对每个 $u\\in C$ 均满足 $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$，这样的 $f$ 是否总能扩张为环境空间的单项变换？\n\n具体而言，是否必存在一个坐标置换 $\\pi$，并对每个坐标选取矩阵 $\\tau_i\\in\\operatorname{Sp}(2,q)=\\operatorname{SL}(2,\\mathbb{F}_q)$，使\n$$\n(f(u))_i=\\tau_i u_{\\pi^{-1}(i)}\n\\qquad\\text{对每个 }u\\in C\\text{ 和每个 }i\\text{ 都成立}?\n$$",
+          "title": "码距大于二的稳定子码之间的保重量等距映射能否扩张？",
+          "value": "判定当两边的稳定子码的码距都大于二时，每个保重量的加性等距映射是否都可由坐标置换和逐坐标辛变换实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ali Assem Mahmoud"
+        ],
+        "locator": "Page twelve, section six dot two, item three, the explicit question on distance greater than two.",
+        "path": "README.md",
+        "prior_credit": "Ali Assem Mahmoud posed the distance question. He cites Eric M. Rains for a related automorphism theorem for linear stabilizer codes. The distance convention for stabilizer states follows the standard stabilizer correspondence cited by Mahmoud.",
+        "revision": "8aa4644753929454cbdfbd7de2da9f187a409365",
+        "sha256": "2edefa1cbbee8e98910d59ad73d51445f7bf633675aa3a61efc2445301e16aa4"
+      },
+      "state": "preparing",
+      "target_digest": "4384f1d97f265c532a5ca74f34ddf86e6a1bde3e5131c8712519f513b8bc9a65"
+    }
+  }
 }
