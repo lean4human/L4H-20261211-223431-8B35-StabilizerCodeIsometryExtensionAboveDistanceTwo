@@ -24,6 +24,30 @@
           "value": "判定当两边的稳定子码的码距都大于二时，每个保重量的加性等距映射是否都可由坐标置换和逐坐标辛变换实现。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero length is outside the stated domain. Zero labels are ignored by the distance test. Self-dual codes use nonzero dual labels, and the determinant condition applies in characteristic two as well.",
+        "correspondence": {
+          "conclusion": "One coordinate permutation and one determinant-one linear map at each coordinate realize the given isometry simultaneously on all words in the source code.",
+          "correspondence": "The Frobenius sum computes the embedded absolute trace, dual membership checks pairing with all codewords, and determinant-one matrices implement the coordinate maps in the order specified by the inverse permutation.",
+          "definitions": "Sections Two dot One and Two dot Two specify the additive label code, trace-symplectic pairing, Hamming weight, and monomial transformation. The manuscript gives the standard distance convention for the self-dual case.",
+          "hypotheses": "Both codes have the same positive length and prime-power alphabet. Each is additive, trace-symplectically self-orthogonal, and of distance greater than two. The given map is an additive bijection preserving Hamming weight on every word.",
+          "reviewer": "site-review-M6J7cVzTuO2Dyiz7701QFdJf44UP9mI_Mrf3s_APvGk",
+          "scope": "The submission covers Mahmoud’s explicit distance-threshold question. Section Six dot Two also raises the broader search for a purity or nondegeneracy hypothesis. The manuscript fixes the concrete threshold and coordinate group from the paper.",
+          "source_statement": "Mahmoud’s first arXiv version asks explicitly on page twelve in Section Six dot Two, item Three, whether weight-preserving isometries between stabilizer codes of distance greater than two extend."
+        },
+        "dependencies": "The definitions use finite-field trace, the Hamming support count, additive equivalences, finite permutations, and the two-dimensional determinant characterization of the symplectic group. The Lean file imports Mathlib.",
+        "domains": "All prime-power field sizes, positive lengths, and additive subgroups of the corresponding ordered pairs of field entries are in scope. The formulation applies both to proper subgroups of their duals and to self-dual stabilizer states.",
+        "evidence": {
+          "audit_sha256": "7de783ae46c9b9452e079f3b936996ca53b183f82fb74ec960bb901a5459eeba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9789882ac37da5d9e9c3fc04e039d9b876188569bcb7cd508e845da06dfaf30"
+        },
+        "nonvacuity": "The binary five-qubit stabilizer code with one encoded qubit and distance three gives eligible codes on both sides, with the identity an admissible weight-preserving additive map.",
+        "preparer": "site-publication-8aa4644753929454cbdfbd7de2da9f187a409365",
+        "reviewer": "site-review-M6J7cVzTuO2Dyiz7701QFdJf44UP9mI_Mrf3s_APvGk",
+        "source_sha256": "2edefa1cbbee8e98910d59ad73d51445f7bf633675aa3a61efc2445301e16aa4",
+        "target_digest": "4384f1d97f265c532a5ca74f34ddf86e6a1bde3e5131c8712519f513b8bc9a65"
+      },
       "source": {
         "authors": [
           "Ali Assem Mahmoud"
@@ -34,7 +58,7 @@
         "revision": "8aa4644753929454cbdfbd7de2da9f187a409365",
         "sha256": "2edefa1cbbee8e98910d59ad73d51445f7bf633675aa3a61efc2445301e16aa4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4384f1d97f265c532a5ca74f34ddf86e6a1bde3e5131c8712519f513b8bc9a65"
     }
   }
